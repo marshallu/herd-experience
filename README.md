@@ -155,6 +155,25 @@ The WordPress (W) logo menu is removed from the admin bar for every user, on sin
 
 Removes the Site Health Status, Daily Writing Prompt (Jetpack), Quick Draft, and WordPress Events and News widgets from the Dashboard.
 
+### Last Modified columns
+
+The Posts, Pages, and custom post type lists get two columns after Date, shown to Super Admins (administrators on a single site):
+
+- **Last Modified** — the modified date as `2026/11/18 3:04 pm`, sortable (newest first on the first click).
+- **Last Modified By** — the display name of whoever saved the newest revision that isn't an autosave. Post types without revisions fall back to `_edit_last`, then to the author.
+
+The column keys are `modified` and `modified_by`, so `unset( $columns['modified'] )` in a `manage_{$post_type}_posts_columns` filter still hides the column on one list.
+
+```php
+// Show the columns to everyone who can see the list.
+add_filter( 'herd_experience_modified_columns', '__return_true' );
+
+// Or show them to everyone, but only on Pages.
+add_filter( 'herd_experience_modified_columns', fn( $show, $post_type ) => 'page' === $post_type, 10, 2 );
+```
+
+Replaces the Last Modified columns from the HerdPress, Marsha, and FortySeven themes.
+
 ### Hidden admin notices
 
 In wp-admin, these are hidden with `display: none`: the dashboard Welcome panel, Akismet's privacy notice, Yoast's indexation warning, Jetpack's connect banner, WP Mail SMTP's admin bar menu, Gravity Forms' background updates setting (VIP deploys updates from code), and a few legacy plugin nags.
