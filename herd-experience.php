@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Herd Experience
  * Description: Shared security and admin defaults for Herd WordPress VIP applications.
- * Version: 1.7.0
+ * Version: 1.8.0
  * Author: Marshall University
  * License: GPL-2.0-or-later
  * Text Domain: herd-experience
@@ -21,6 +21,7 @@ require_once __DIR__ . '/includes/class-herd-experience-dashboard.php';
 require_once __DIR__ . '/includes/class-herd-experience-modified-columns.php';
 require_once __DIR__ . '/includes/class-herd-experience-admin-colors.php';
 require_once __DIR__ . '/includes/class-herd-experience-admin-notices.php';
+require_once __DIR__ . '/includes/class-herd-experience-admin-menu.php';
 require_once __DIR__ . '/includes/class-herd-experience-comments.php';
 require_once __DIR__ . '/includes/class-herd-experience-comments-settings.php';
 require_once __DIR__ . '/includes/class-herd-experience-activity-log.php';
@@ -36,6 +37,7 @@ Herd_Experience_Dashboard::bootstrap();
 Herd_Experience_Modified_Columns::bootstrap();
 Herd_Experience_Admin_Colors::bootstrap();
 Herd_Experience_Admin_Notices::bootstrap();
+Herd_Experience_Admin_Menu::bootstrap();
 Herd_Experience_Comments::bootstrap();
 Herd_Experience_Comments_Settings::bootstrap();
 Herd_Experience_Activity_Log::bootstrap();
@@ -44,6 +46,8 @@ Herd_Experience_Activity_Log_Admin::bootstrap();
 
 if ( is_multisite() ) {
 	require_once __DIR__ . '/includes/class-herd-experience-multisite.php';
+	require_once __DIR__ . '/includes/class-herd-experience-super-admin-tools.php';
 
 	Herd_Experience_Multisite::bootstrap();
+	Herd_Experience_Super_Admin_Tools::bootstrap();
 }

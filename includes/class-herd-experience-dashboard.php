@@ -31,6 +31,9 @@ final class Herd_Experience_Dashboard {
 	public static function bootstrap() {
 		// Late, so widgets plugins such as Jetpack add are registered first.
 		add_action( 'wp_dashboard_setup', array( __CLASS__, 'remove_widgets' ), 999 );
+
+		// WP Mail SMTP checks this before adding its Lite or Pro reports widget.
+		add_filter( 'wp_mail_smtp_admin_dashboard_widget', '__return_false' );
 	}
 
 	/**

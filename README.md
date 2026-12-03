@@ -153,7 +153,20 @@ The WordPress (W) logo menu is removed from the admin bar for every user, on sin
 
 ### Dashboard widgets
 
-Removes the Site Health Status, Daily Writing Prompt (Jetpack), Quick Draft, and WordPress Events and News widgets from the Dashboard.
+Removes the Site Health Status, Daily Writing Prompt (Jetpack), Quick Draft, WordPress Events and News, and WP Mail SMTP reports widgets from the Dashboard.
+
+### Admin menu
+
+Lockr, WP Mail SMTP, and Wordfence Login Security menus are removed for everyone except Super Admins (administrators on a single site). Removing a menu only hides it; it doesn't change who can open the page.
+
+Separator-styled menu items that aren't core's (slugs not starting with `separator`), such as the empty entry WP Mail SMTP adds, are removed for everyone.
+
+```php
+// Hide more top-level menus from non-Super Admins.
+add_filter( 'herd_experience_super_admin_menus', fn( $slugs ) => array_merge( $slugs, array( 'my-plugin' ) ) );
+```
+
+Replaces the Lockr/SMTP menu cleanup and the WP Mail SMTP dashboard widget removal from the HerdPress and Marsha themes.
 
 ### Last Modified columns
 
@@ -200,6 +213,48 @@ Loaded only on multisite:
 Usage is read straight from each site's options table, 100 sites per query, and cached for 12 hours in the site transients `herd_experience_plugin_usage` and `herd_experience_theme_usage`. The cache is cleared when a site's active plugins or theme change and when a site is created or deleted.
 
 Replaces the ID and Usage columns from the Multisite Enhancements plugin. Column keys (`herd_site_id`, `herd_user_id`, `herd_usage`), CSS classes, and transients don't overlap with that plugin's, so both can run during the cutover (each shows its own column).
+
+### Super Admin Tools (multisite)
+
+Super Admins get a **Super Admin Tools** menu at the end of the admin bar. Its title names the environment and the current site, such as *Live · 42 Admissions*: `Live` on production, otherwise the environment name from `herd_experience_environment`. Site names are cut at 30 characters. The menu replaces My Sites and Updates, which are removed for Super Admins.
+
+**This site**
+
+- **Site ID: N** — click to copy the ID
+- **Edit This Site** — Network Admin > Sites > Edit
+- **Plugins** and **Users** — this site's screens
+- **Recently Updated Pages** — this site's Pages, last modified first
+- **Activity Log** — the Activity Log filtered to this site (hidden when logging is off)
+- **Site User Manager** — this site's MU Auth Settings; shown only where MU Auth is loaded
+
+**Network**
+
+- **All Sites** — most recently updated first
+- **Add New Site**
+- **All Plugins**
+- **Network Activity Log** (hidden when logging is off)
+
+Network Admin > Sites also gets a **Recently Updated Pages** row link that opens that site's Pages sorted by last modified.
+
+```php
+// Add, change, or remove links. `group` is `site` (default) or `network`.
+add_filter(
+	'herd_experience_super_admin_tools_links',
+	function ( $links, $blog_id ) {
+		$links['ad-manager'] = array(
+			'title' => 'AD Manager',
+			'href'  => 'https://apps.marshall.edu/ucomm/admgr/',
+			'group' => 'network',
+			'meta'  => array( 'target' => '_blank' ),
+		);
+		return $links;
+	},
+	10,
+	2
+);
+```
+
+Replaces the Super Admin Tools menu and the Recently Updated Pages link from the HerdPress and Marsha themes. The admin bar node IDs (`herd-super-admin-tools*`) and row action key (`herd_recently_updated`) differ from the themes', so remove the theme code in the same deploy to avoid two menus.
 
 ## Install
 
