@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Herd Experience
  * Description: Shared security and admin defaults for Herd WordPress VIP applications.
- * Version: 1.8.0
+ * Version: 1.9.0
  * Author: Marshall University
  * License: GPL-2.0-or-later
  * Text Domain: herd-experience
@@ -19,6 +19,7 @@ require_once __DIR__ . '/includes/class-herd-experience-environment-indicator.ph
 require_once __DIR__ . '/includes/class-herd-experience-admin-bar.php';
 require_once __DIR__ . '/includes/class-herd-experience-dashboard.php';
 require_once __DIR__ . '/includes/class-herd-experience-modified-columns.php';
+require_once __DIR__ . '/includes/class-herd-experience-revisions.php';
 require_once __DIR__ . '/includes/class-herd-experience-admin-colors.php';
 require_once __DIR__ . '/includes/class-herd-experience-admin-notices.php';
 require_once __DIR__ . '/includes/class-herd-experience-admin-menu.php';
@@ -35,6 +36,7 @@ Herd_Experience_Environment_Indicator::bootstrap();
 Herd_Experience_Admin_Bar::bootstrap();
 Herd_Experience_Dashboard::bootstrap();
 Herd_Experience_Modified_Columns::bootstrap();
+Herd_Experience_Revisions::bootstrap();
 Herd_Experience_Admin_Colors::bootstrap();
 Herd_Experience_Admin_Notices::bootstrap();
 Herd_Experience_Admin_Menu::bootstrap();

@@ -187,6 +187,12 @@ add_filter( 'herd_experience_modified_columns', fn( $show, $post_type ) => 'page
 
 Replaces the Last Modified columns from the HerdPress, Marsha, and FortySeven themes.
 
+### Restoring revisions
+
+**Restore This Revision** on the classic revisions screen returns to the block editor and stays there. Without this, a post type with a classic meta box (such as an ACF field group) bounces straight back to the revisions screen after a restore, because WordPress 7.x sends any editor URL with `revision=` to `revision.php`. The editor no longer shows the "restored to revision from [date]" notice.
+
+Remove this once [Gutenberg #82158](https://github.com/WordPress/gutenberg/pull/82158) ships in core.
+
 ### Hidden admin notices
 
 In wp-admin, these are hidden with `display: none`: the dashboard Welcome panel, Akismet's privacy notice, Yoast's indexation warning, Jetpack's connect banner, WP Mail SMTP's admin bar menu, Gravity Forms' background updates setting (VIP deploys updates from code), and a few legacy plugin nags.
