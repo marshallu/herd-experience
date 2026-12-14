@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Herd Experience
  * Description: Shared security and admin defaults for Herd WordPress VIP applications.
- * Version: 1.9.0
+ * Version: 1.9.1
  * Author: Marshall University
  * License: GPL-2.0-or-later
  * Text Domain: herd-experience

@@ -81,17 +81,18 @@ final class Herd_Experience_Rest_Api {
 			return $result;
 		}
 
-		$mode  = self::get_mode();
-		$route = untrailingslashit( $request->get_route() );
+		$mode = self::get_mode();
+		// WordPress matches routes case-insensitively, so /wp/v2/Users reaches the users endpoint.
+		$route = strtolower( untrailingslashit( $request->get_route() ) );
 
 		/**
 		 * Filters routes that logged-out visitors can always read.
 		 *
-		 * Routes must match exactly, for example `/wp/v2/posts`.
+		 * Routes must match exactly, ignoring case, for example `/wp/v2/posts`.
 		 *
 		 * @param string[] $allowlist Routes.
 		 */
-		$allowlist = (array) apply_filters( 'herd_experience_rest_api_allowlist', array() );
+		$allowlist = array_map( 'strtolower', (array) apply_filters( 'herd_experience_rest_api_allowlist', array() ) );
 
 		if ( 'all' === $mode || in_array( $route, $allowlist, true ) ) {
 			return $result;

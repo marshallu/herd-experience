@@ -290,7 +290,8 @@ final class Herd_Experience_Comments {
 			return $result;
 		}
 
-		$route = untrailingslashit( $request->get_route() );
+		// WordPress matches routes case-insensitively, so /wp/v2/Comments reaches the comments endpoint.
+		$route = strtolower( untrailingslashit( $request->get_route() ) );
 
 		if ( '/wp/v2/comments' !== $route && ! str_starts_with( $route, '/wp/v2/comments/' ) ) {
 			return $result;

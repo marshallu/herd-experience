@@ -12,7 +12,9 @@ Settings > Reading has a **REST API access** setting with three modes:
 - Show the REST API to everyone except the users endpoints (**default**)
 - Show the REST API only to logged-in users
 
-Restricted routes return `401 rest_cannot_access` to logged-out visitors, including `?_embed` sub-requests. On multisite only Super Admins see and can change the setting.
+Restricted routes return `401 rest_cannot_access` to logged-out visitors, including `?_embed` sub-requests. Routes are compared ignoring case, as WordPress matches them, so `/wp/v2/Users` is blocked too. On multisite only Super Admins see and can change the setting.
+
+To check a site with the default settings, run `bin/check-rest-access.sh https://example.test`. It requests the users and comments routes in several letter cases as a logged-out visitor and fails if any of them returns 200.
 
 ```php
 // Force a mode in code.
